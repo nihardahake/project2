@@ -1,0 +1,61 @@
+.products-page { }
+.products-page__header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+}
+.products-page__title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
+.products-page__subtitle { font-size: 0.84rem; color: var(--text-muted); margin-top: 0.2rem; }
+.products-page__header .search-bar { max-width: 340px; flex: 1; }
+
+/* Tabs */
+.products-page__tabs-wrap { overflow-x: auto; margin-bottom: 0.875rem; padding-bottom: 0.25rem; }
+.products-page__tabs { display: flex; gap: 0.35rem; white-space: nowrap; }
+.products-page__tab {
+  padding: 0.4rem 1.1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.84rem; font-weight: 450;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.products-page__tab:hover { color: var(--text-primary); border-color: #c0c0bc; background: var(--surface-2); }
+.products-page__tab--active {
+  background: var(--primary); border-color: var(--primary);
+  color: #fff; font-weight: 600;
+}
+
+/* Filter chips */
+.filter-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.875rem; }
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  background: var(--accent-dim);
+  border: 1px solid rgba(99,102,241,0.2);
+  color: var(--accent);
+  font-size: 0.775rem; font-weight: 500;
+}
+.filter-chip button { background: transparent; color: var(--accent); display: flex; align-items: center; }
+.filter-chip--clear { background: var(--surface-2); border-color: var(--border); color: var(--text-secondary); cursor: pointer; }
+
+/* Mobile filter toggle */
+.products-page__mobile-filter-btn { display: none; margin-bottom: 0.875rem; }
+
+/* Layout */
+.products-page__layout {
+  display: grid; grid-template-columns: 240px 1fr;
+  gap: 1.25rem; align-items: start;
+}
+
+@media (max-width: 900px) {
+  .products-page__layout { grid-template-columns: 1fr; }
+  .products-page__sidebar { display: none; }
+  .products-page__sidebar--visible { display: block; }
+  .products-page__mobile-filter-btn { display: flex; }
+}
+@media (max-width: 600px) {
+  .products-page__header { flex-direction: column; }
+  .products-page__header .search-bar { max-width: 100%; width: 100%; }
+}

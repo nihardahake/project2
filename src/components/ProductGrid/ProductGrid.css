@@ -1,0 +1,29 @@
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 1024px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .product-grid { grid-template-columns: 1fr; } }
+
+/* Error */
+.product-grid__error {
+  padding: 2.5rem;
+  text-align: center;
+  color: var(--danger);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-lg);
+  font-size: 0.9rem;
+}
+
+/* Skeleton Card */
+.skeleton-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.skeleton-card__img { width: 100%; aspect-ratio: 1; }
+.skeleton-card__body { padding: 0.875rem; display: flex; flex-direction: column; gap: 0.65rem; }
+.skeleton-card__line { height: 0.85rem; border-radius: var(--radius-sm); }
